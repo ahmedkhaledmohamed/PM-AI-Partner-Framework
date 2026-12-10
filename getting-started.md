@@ -1,5 +1,7 @@
 # Set up a product workspace
 
+This guide creates the portable framework workspace. If you maintain an owner-specific bootstrap repository, use its setup entry point to install its declared Personal/Work profiles; do not run this initializer over an existing checkout's differing instructions or source maps. Account bindings, credentials and private content remain local in either route.
+
 Workspace model v2 is available in this source tree. The older published npm package does not yet contain this update; a package release is a separate step.
 
 ## 1. Preview a local project
@@ -144,3 +146,13 @@ The command never applies updates or changes installation metadata. Local-only f
 ## Optional shared investigations
 
 For a team registry, investigation records, evidence references and attributed contribution workflow, use the source-preview `--preset investigations`. Follow [setup and adoption](framework/core/workflows/shared-investigations.md), including the existing-environment merge boundary and required team review checks. The preset does not copy research, configure accounts or publish a package.
+
+## Optional workspace activity review
+
+Activity capture is a separate opt-in tool, not part of the framework's core initializer or npm recipe. Its executable engine is maintained in [LLM Toolkit PR #7](https://github.com/ahmedkhaledmohamed/llm-toolkit/pull/7); the portable workflow is maintained in the agent-skills collection. The source add-on is not a published package release.
+
+Use an exact reviewed engine/skill bundle and its checksum, install it at a stable local location, and bind each editor workspace separately. A prepared bundle can include the complete companion skill so the destination does not need access to its source repository. Preserve this bundle/checksum alongside the framework archive/recipe when moving machines; the core framework recipe does not capture it or claim to restore runtime hooks.
+
+An owner-specific Personal bootstrap may coordinate these component checkouts and bindings in one declared profile. That convenience must not make private repository access, personal configuration or company integrations dependencies of this public framework. Keep one maintained engine and one maintained skill, with reviewed hashes/provenance for any distributed snapshots.
+
+Personal and Work queues/configurations must stay separate. Create new task worktrees inside their originating workspace. Install or merge project hooks only after inspecting existing entries, keep schedules and capture disabled initially, and verify a real runtime event before activation. Restoring files does not authorize source access or destination writes. Cursor adapters and macOS scheduling are the current initial targets; other runtime/platform parity is not implied.
