@@ -3,7 +3,7 @@
   "edition": "workspace-model-v2-unreleased",
   "source": {
     "repository": "ahmedkhaledmohamed/agent-skills",
-    "contentSnapshotSha256": "ecab42d75796ce00d1d0b2a69be891eed72ae239e6b90dc6a9c7b4d45d8058b8",
+    "contentSnapshotSha256": "dc3348b997478636886513c816687f6de7592f4762ed5e611967a43f0a68a08b",
     "note": "Content-pinned, reviewed export. This does not claim the source is released or public; the bundle needs no remote access."
   },
   "presets": {
@@ -188,7 +188,7 @@
       "files": [
         {
           "path": "skills/planning-workflow/SKILL.md",
-          "sha256": "d1a090e411044d184cb45c006d28bcaaeab6ff68f10e8d6ef932cf986df9d5fc"
+          "sha256": "1ad139c4bdf0dee77773224cdf3bd20f35637b45d22539c60a0bf0bb194956d7"
         }
       ]
     },
@@ -262,7 +262,7 @@
       "files": [
         {
           "path": "skills/technical-analyst/SKILL.md",
-          "sha256": "a74833f10f30ea000da94d57f99c71e10d746b47fbfc56c14ad8c236321991c2"
+          "sha256": "02cf3e99c5f9b1047eb3df93c49f38d9b643e55d16bd11a80c6229898156198e"
         }
       ]
     },
@@ -273,7 +273,7 @@
       "files": [
         {
           "path": "skills/thinking-trail/SKILL.md",
-          "sha256": "a505b96e8dbd293a8df60ad251e16166c988ea9e557e797e68997e8c4abc9bd1"
+          "sha256": "94c0b4472b8c875685e6fbbddc9660ca24e71c87cf93934f2fc9de79b5e6387f"
         }
       ]
     },
