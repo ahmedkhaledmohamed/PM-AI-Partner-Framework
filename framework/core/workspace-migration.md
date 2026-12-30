@@ -25,6 +25,20 @@ Workspace model v2 is an unreleased operating-model update. It does not rename o
 
 Legacy template skill directories now point to the maintained bundle. Copy a complete selected skill directory, including references/scripts, when migrating an existing installation. The v2 local CLI does not update or uninstall existing global skills. Its diagnostic reports launch context, source roles and local modifications without repairing them or claiming actual runtime discovery. Comparison supports hash-only legacy installations, but original text is unavailable when it was not recorded.
 
+## Brand transition and compatibility
+
+Gestalt is a proposed product name for PM AI Partner Framework, not a new package, a new runtime or a completed public launch. The brand preview changes reader-facing wording only; the existing workflow and the [usefulness pilot](usefulness-pilot.md) remain unchanged.
+
+| Surface | Compatibility contract |
+| --- | --- |
+| GitHub repository and Pages | Retain `PM-AI-Partner-Framework` and existing URLs, including historical presentations and links. |
+| npm and native plugin | Retain `pm-ai-partner` as the package and plugin identifier; no version bump, alias or publication is implied. |
+| Commands | Retain `pm-ai-partner`, `pm-workspace`, existing `/pm` commands and direct Node entry points. |
+| Workspaces | Keep template contents, local configuration, source bindings, schemas and install metadata unchanged. Existing recipes and bundle hashes remain valid. |
+| Skills | Retain skill IDs, presets, pinned reviewed exports and their ownership. |
+
+No user action is required for this brand-only change. Do not reinstall, rename directories or reset existing settings because of the proposed name. Historical records retain their original attribution. A later repository or distribution rename would require a separate migration, verified link continuity and release approval. A public identity launch also requires name clearance and an owner decision.
+
 ## Legacy installer and integrations
 
 `plugin/bin/install.js` continues to accept older runtime installation flags. Existing different files now cause a conflict rather than being replaced; earlier newly created files can remain if a later legacy copy conflicts. Prefer the v2 initializer's complete preflight for new projects. Legacy connector configuration is a separate explicit operation; verify providers, schemas, accounts and existing settings before using it.

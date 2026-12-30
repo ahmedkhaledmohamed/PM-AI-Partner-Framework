@@ -1,6 +1,8 @@
-# PM AI Partner Framework
+# Gestalt — PM AI Partner Framework
 
-A practical guide and optional starter workspace for product managers working with AI agents.
+**Proposed brand transition.** Gestalt is the proposed product name for PM AI Partner Framework, a practical guide and optional starter workspace for product managers working with AI agents.
+
+Turn fragmented product evidence into a decision you can defend. Existing repository and package names, commands and installations are unchanged; see [brand compatibility](framework/core/workspace-migration.md#brand-transition-and-compatibility).
 
 Start with one product question. Identify the relevant requests, approved intent, implementation, rollout and measurements, then produce a decision brief that makes the evidence, uncertainty and proposed next action reviewable. Use the sources your question requires; code and analytics access are optional.
 
