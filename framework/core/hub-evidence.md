@@ -28,6 +28,8 @@ The command reads only two named bounded JSON inputs, validates the envelope, di
 
 Review the selected evidence and its authoritative original where required. Only then add the candidate to an existing private decision record, update its projection date as needed and run the existing record checker. Do not label a decision accepted based solely on an indexed note; actual approval must be established. Keep the original task handoff and authoritative records unchanged. A [product knowledge view](product-knowledge.md) can subsequently preserve the candidate's provenance with the record. Keep snapshots and derived views private; the tool does not sanitize or authorize sharing.
 
+For a proposed follow-up, the optional [Khalil review handoff](khalil-review-handoff.md) can prepare a preview-only request for a single selected path. It neither performs nor authorizes retrieval.
+
 ## Compatibility and verification
 
 No automatic retrieval, background indexing, mandatory connector, live integration setup, new workspace commands or package release. Existing Hub text reads and PM AI Partner record formats remain unchanged. The adapter is opt-in and can be used without a new dependency; its fixture gate does not establish live connector behavior, actual authorization or independently evaluated claim accuracy.
