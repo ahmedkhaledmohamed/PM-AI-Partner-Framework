@@ -13,7 +13,7 @@ The current priority is [founder-led usefulness evaluation](framework/core/found
 | Initialization, diagnostics, recipe export or launch | `plugin/bin/workspace.js` | Test round trips and meaningful failure paths in temporary projects; exclude private bindings/content from recipes |
 | Portable imported skill | Reviewed source collection, then explicit export | Read full skill/references; compare export hashes and outcomes |
 | Framework-owned specialist skill | `plugin/skills/` | Keep trigger precise, references useful and boundaries explicit; regenerate manifest |
-| Website messaging | `site/index.html`; derive `docs/index.html` with `node plugin/bin/build-site.js` | Run the site check and inspect changed reader content |
+| Website and local decision review | `site/index.html`, `site/decision-review.html`, `site/decision-review.js`; derive published HTML with `node plugin/bin/build-site.js` | Run site checks and inspect desktop/mobile behavior, invalid input and offline privacy |
 | Optional decision record | `framework/core/decision-record.md`, `plugin/bin/decision-record.js` and fictional example | Run offline record and CLI tests; preserve existing task authority |
 | Optional product knowledge view | `framework/core/product-knowledge.md`, `plugin/bin/product-knowledge.js`, fictional records and manifest | Run offline view tests; preserve record-level evidence and avoid inferring current truth |
 | Optional Hub evidence handoff | `framework/core/hub-evidence.md`, `plugin/bin/hub-evidence.js`, fictional snapshots | Check bounded input, exact excerpts, role selection and provenance; no live account configuration |

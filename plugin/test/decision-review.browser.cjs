@@ -1,0 +1,74 @@
+// Optional browser checks. Requires locally available playwright and Chromium;
+// no dependency install, service startup, account or network is needed.
+"use strict";
+const { chromium } = require("playwright");
+const fs = require("node:fs");
+const assert = require("node:assert/strict");
+const path = require("node:path");
+const { pathToFileURL } = require("node:url");
+
+async function main(){
+  const root=path.resolve(__dirname,"../..");
+  const file=path.join(root,"docs/decision-review.html");
+  const sample=JSON.parse(fs.readFileSync(path.join(root,"framework/examples/saved-search-decision-record.json")));
+  const opts={headless:true};
+  if(process.env.CHROMIUM_PATH)opts.executablePath=process.env.CHROMIUM_PATH;
+  const browser=await chromium.launch(opts);
+  try{
+    const context=await browser.newContext({viewport:{width:1366,height:900},offline:true});
+    const page=await context.newPage(),errors=[],network=[];
+    page.on("pageerror",e=>errors.push(String(e)));
+    page.on("request",r=>{if(!r.url().startsWith("file:"))network.push(r.url());});
+    await page.goto(pathToFileURL(file).href);
+    await page.getByRole("button",{name:"Share a useful search"}).click();
+    assert.match(await page.locator("#detail").innerText(),/Discovery accepted \(recorded\)/);
+    await page.locator("#detail").getByRole("link",{name:"plan",exact:true}).first().click();
+    assert.equal(await page.locator("#source-4").getAttribute("open"),"");
+    await page.getByRole("button",{name:"Show all sources"}).click();
+    assert.equal(await page.locator("#sources details").count(),6);
+    await page.getByRole("button",{name:"Show linked sources"}).click();
+    assert.equal(await page.locator("#sources details").count(),4);
+    await page.evaluate(()=>window.scrollTo(0,0));
+    if(process.env.PREVIEW_SCREENSHOT_DIR)await page.screenshot({path:path.join(process.env.PREVIEW_SCREENSHOT_DIR,"desktop.png"),fullPage:true});
+    const local=structuredClone(sample);local.question="Local test record: inspect my question.";
+    await page.locator("#file").setInputFiles({name:"local.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(local))});
+    await page.waitForFunction(()=>document.querySelector("#mode").textContent.includes("Local record · private"));
+    assert.equal(await page.locator("#question").innerText(),local.question);
+    assert.equal(await page.locator("#outcomes button").count(),3);
+    await page.locator("#file").setInputFiles({name:"wrong.json",mimeType:"application/json",buffer:Buffer.from("{}")});
+    await page.locator("#error").waitFor({state:"visible"});
+    assert.equal(await page.locator("#review").isVisible(),false);
+    await page.getByRole("button",{name:"Load example"}).click();
+    assert.equal(await page.locator("#review").isVisible(),true);
+    const hostile=structuredClone(sample);
+    hostile.question='<img src="https://example.com/evil" onerror="alert(1)">';
+    hostile.sources[0].locator="javascript:alert(1)";
+    await page.locator("#file").setInputFiles({name:"hostile.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(hostile))});
+    await page.waitForFunction(()=>document.querySelector("#question").textContent.includes("<img"));
+    assert.equal(await page.locator("#question img").count(),0);
+    await page.locator("#detail").getByRole("link",{name:"request",exact:true}).first().click();
+    assert.match(await page.locator("#source-0").innerText(),/javascript:alert\(1\)/);
+    assert.equal(await page.locator("#source-0 a").count(),0);
+    await page.locator("#file").setInputFiles({name:"large.json",mimeType:"application/json",buffer:Buffer.alloc(1024*1024+1)});
+    await page.locator("#error").waitFor({state:"visible"});
+    assert.match(await page.locator("#error").innerText(),/1 MiB/);
+    await page.getByRole("button",{name:"Load example"}).click();
+    await page.setViewportSize({width:390,height:844});
+    await page.getByRole("button",{name:"Share a useful search"}).click();
+    await page.evaluate(()=>window.scrollTo(0,0));
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    if(process.env.PREVIEW_SCREENSHOT_DIR)await page.screenshot({path:path.join(process.env.PREVIEW_SCREENSHOT_DIR,"mobile.png"),fullPage:true});
+    assert.deepEqual(errors,[]);assert.deepEqual(network,[]);
+    await context.close();
+    const hosted=await browser.newContext();
+    await hosted.route("**/*",route=>route.request().url()==="https://offline-preview.invalid/decision-review.html" ? route.fulfill({status:200,contentType:"text/html",body:fs.readFileSync(file)}) : route.abort());
+    const publicPage=await hosted.newPage();
+    await publicPage.goto("https://offline-preview.invalid/decision-review.html");
+    assert.equal(await publicPage.locator("#file").count(),0);
+    assert.equal(await publicPage.getByRole("link",{name:"Download offline reviewer"}).isVisible(),true);
+    await publicPage.getByRole("button",{name:"Load example"}).click();
+    assert.equal(await publicPage.locator("#outcomes button").count(),3);
+    console.log("PASS: sample, source navigation, local import, invalid and oversized input, hostile strings as text, reset, mobile width, zero network, hosted import exclusion.");
+  }finally{await browser.close();}
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});

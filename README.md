@@ -4,6 +4,10 @@ A practical guide and optional starter workspace for product managers working wi
 
 Start with one product question. Identify the relevant requests, approved intent, implementation, rollout and measurements, then produce a decision brief that makes the evidence, uncertainty and proposed next action reviewable. Use the sources your question requires; code and analytics access are optional.
 
+## Try the decision reviewer
+
+Open the [fictional interactive example](https://ahmedkhaledmohamed.github.io/PM-AI-Partner-Framework/decision-review.html) once the source site is deployed, or open `docs/decision-review.html` from a checkout. Download/open that self-contained HTML locally to inspect your own decision-record JSON without uploading it. Review each outcome, its four facets, linked sources and unresolved conflicts; use the original task to continue. The viewer performs structural checks only and never grants action approval. [Review guide](framework/core/decision-review.md).
+
 ## Who this helps
 
 Use the framework if you need a method and examples for organizing evidence and carrying a product task across sessions. If you already have a working agent setup, adopt the relevant practices without replacing your workspace or installing the bundle.
