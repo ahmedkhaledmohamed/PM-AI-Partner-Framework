@@ -1,6 +1,6 @@
 # Evaluate usefulness with three PMs
 
-Status: protocol prepared; no participants recruited, sessions observed or results recorded. The owner arranges participation. This document does not authorize contacting anyone or publishing participant work.
+Status: protocol prepared and deferred in favor of [founder-led evaluation](founder-evaluation.md); no participants recruited, sessions observed or results recorded. The owner arranges participation. This document does not authorize contacting anyone or publishing participant work.
 
 ## Question and investment decision
 
@@ -8,7 +8,7 @@ Can a PM bring a real product question, identify relevant evidence and produce a
 
 Recruit three PMs beyond the author who have a current question and authorized access to the sources needed to investigate it. Include differing levels of agent experience where practical, and record the mix. This is a small qualitative pilot, not evidence of population-wide adoption, productivity gains or causal impact.
 
-Pause feature expansion during the pilot. Afterward, decide whether to develop the starter tooling, keep a concise guide and examples, or stop active development. Software checks and favorable comments alone do not answer the usefulness question.
+If this independent pilot is activated, pause feature expansion during it. Afterward, decide whether to develop the starter tooling, keep a concise guide and examples, or stop active development. Software checks and favorable comments alone do not answer the usefulness question.
 
 ## First task
 
