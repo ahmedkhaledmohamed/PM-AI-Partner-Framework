@@ -38,7 +38,9 @@ An accepted discovery or build decision additionally requires an `approval` with
 
 Read the maintained task and its record together. Reinspect mutable sources before relying on their dated claims. Update authoritative artifacts first, then revise the projection, preserve stable IDs where the underlying outcomes still match and recheck. The task retains the handoff, verification, unresolved owner decisions and authorization boundaries. No record state, command success or derived view authorizes external writes, publication or commitment.
 
-The checker catches selected structural mistakes, not source truth, freshness, confidentiality, full outcome coverage or semantic support. It intentionally cannot detect every incorrect claim with a valid link. Human review remains required; independent semantic evaluation is a future experiment.
+The checker catches selected structural mistakes, not source truth, freshness, confidentiality, full outcome coverage or semantic support. It intentionally cannot detect every incorrect claim with a valid link. Human review remains required. The independent [decision evidence benchmark](https://github.com/ahmedkhaledmohamed/ai-thinking-partner-evals-framework/tree/main/benchmarks/decision-evidence) provides an opt-in evaluation fixture; live independent judgment has not been established.
+
+For a product with multiple records, optionally link reviewed outcomes through the [product knowledge view](product-knowledge.md). The map owns navigation only; the task and original evidence remain authoritative.
 
 ## Evaluation and compatibility
 

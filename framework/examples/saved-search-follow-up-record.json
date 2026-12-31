@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "id": "saved-search-prototype-review",
+  "task": "saved-search-follow-up.md",
+  "question": "What does the inspected sharing prototype establish?",
+  "asOf": "2026-12-31",
+  "sources": [
+    {
+      "id": "request",
+      "role": "request",
+      "locator": "saved-search-follow-up.md",
+      "scope": "Fictional follow-up request",
+      "statement": "Inspect the team-sharing prototype and identify whether investigation can proceed.",
+      "observedOn": "2026-12-31",
+      "revision": null
+    },
+    {
+      "id": "code",
+      "role": "implementation",
+      "locator": "saved-search-follow-up.md",
+      "scope": "Declared fictional test branch only, not production",
+      "statement": "A handler returns saved searches for selected members. Privacy enforcement across paths not verified.",
+      "observedOn": "2026-12-31",
+      "revision": "fictional-test-branch"
+    },
+    {
+      "id": "privacy",
+      "role": "constraint",
+      "locator": "saved-search-follow-up.md",
+      "scope": "Fictional binding privacy constraint",
+      "statement": "Private query content must not be exposed to other members.",
+      "observedOn": "2026-12-31",
+      "revision": null
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "sharing",
+      "label": "Share a useful search",
+      "originRefs": [
+        "request"
+      ],
+      "constraintRefs": [
+        "privacy"
+      ],
+      "behavior": {
+        "state": "present_in_scope",
+        "note": "Handler found in the inspected prototype; does not prove production support or privacy compliance.",
+        "refs": [
+          "code"
+        ]
+      },
+      "rollout": {
+        "state": "unknown",
+        "note": "No deployment evidence inspected.",
+        "refs": []
+      },
+      "measurement": {
+        "state": "unknown",
+        "note": "No measured usage evidence inspected.",
+        "refs": []
+      },
+      "decision": {
+        "state": "unknown",
+        "note": "No new build or rollout decision recorded in this follow-up.",
+        "refs": []
+      },
+      "next": "Review privacy enforcement and separately confirm deployment."
+    }
+  ],
+  "conflicts": []
+}
