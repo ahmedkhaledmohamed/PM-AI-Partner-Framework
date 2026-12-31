@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "productId": "team-knowledge-tool",
+  "label": "Fictional team knowledge tool",
+  "records": [
+    {
+      "id": "saved-search-discovery",
+      "path": "saved-search-decision-record.json"
+    },
+    {
+      "id": "saved-search-prototype-review",
+      "path": "saved-search-follow-up-record.json"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "personal-reuse",
+      "label": "Reuse personal saved searches",
+      "outcomes": [
+        {
+          "recordId": "saved-search-discovery",
+          "outcomeId": "personal"
+        }
+      ]
+    },
+    {
+      "id": "team-sharing",
+      "label": "Share useful searches",
+      "outcomes": [
+        {
+          "recordId": "saved-search-discovery",
+          "outcomeId": "sharing"
+        },
+        {
+          "recordId": "saved-search-prototype-review",
+          "outcomeId": "sharing"
+        }
+      ]
+    },
+    {
+      "id": "reuse-measurement",
+      "label": "Understand search reuse",
+      "outcomes": [
+        {
+          "recordId": "saved-search-discovery",
+          "outcomeId": "measurement"
+        }
+      ]
+    }
+  ]
+}
