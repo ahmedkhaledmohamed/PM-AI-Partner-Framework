@@ -60,6 +60,8 @@ Use readable titles and content before IDs, explicit status values alongside col
 
 For substantial work, maintain a short handoff in the existing task document: goal/completion condition, accepted decisions and provenance, branch/review, source dates, unresolved questions and next action. Link evidence instead of copying conversations. This is context, not a new permission grant.
 
+For substantial cross-session work, optionally derive a [decision record](decision-record.md) beside the task; it does not replace the task handoff or source authority.
+
 On resume, recover that state, verify mutable sources and proceed with the next approved action. Start a new session in the appropriate repository when native instruction discovery matters. A change of directory inside an existing session does not necessarily reload its original instructions.
 
 ## Local configuration and distribution

@@ -4,7 +4,7 @@ Use a feature branch and reviewed pull request. Follow the repository owner's ap
 
 ## Change the maintained source
 
-The current priority is to evaluate whether PMs can use the method to produce a reviewable decision brief and return to it for another task. Follow the [usefulness pilot](framework/core/usefulness-pilot.md). Until that review, pause further feature expansion, new generic personas and additional installation infrastructure. The optional shared-investigation profile is a scoped exception using the existing initializer; this does not authorize wider expansion or claim a successful pilot. Fix concrete defects and improve instructions or examples where observed friction justifies the change. Existing proposals remain separate review decisions; this policy neither merges nor withdraws them.
+The current priority is [founder-led usefulness evaluation](framework/core/founder-evaluation.md). The owner has selected a bounded optional decision-record experiment; further focused changes require observed friction, a completion test and normal review. Avoid generic personas, additional installation infrastructure and mandatory integrations. The [independent usefulness pilot](framework/core/usefulness-pilot.md) is deferred, not passed; its external-usefulness threshold remains intact. Existing proposals remain separate review decisions; this policy neither merges nor withdraws them.
 
 | Change | Source | Verification |
 | --- | --- | --- |
@@ -14,6 +14,7 @@ The current priority is to evaluate whether PMs can use the method to produce a 
 | Portable imported skill | Reviewed source collection, then explicit export | Read full skill/references; compare export hashes and outcomes |
 | Framework-owned specialist skill | `plugin/skills/` | Keep trigger precise, references useful and boundaries explicit; regenerate manifest |
 | Website messaging | `site/index.html`; derive `docs/index.html` with `node plugin/bin/build-site.js` | Run the site check and inspect changed reader content |
+| Optional decision record | `framework/core/decision-record.md`, `plugin/bin/decision-record.js` and fictional example | Run offline record and CLI tests; preserve existing task authority |
 | Workflow guide | `framework/core/workflows/` | State actual inputs, decision, output and stopping condition |
 
 The retired skill-template directories are navigation only. Do not manually maintain another copy there. See [skill distribution](framework/core/skill-distribution.md) for the explicit local export procedure.

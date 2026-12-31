@@ -10,7 +10,7 @@ Use the framework if you need a method and examples for organizing evidence and 
 
 Read the [operating model](framework/core/workspace-operating-model.md), then follow the [fictional saved-search task](framework/examples/workspace-task.md). Try a real question in your authorized workspace. A useful brief states the decision, distinguishes observations from proposals, links its evidence, identifies unknowns and names the next action for human review.
 
-The framework's usefulness to other PMs has not yet been established through an observed pilot. Local software checks verify narrower implementation properties. The next investment decision is an [evaluation with three PMs](framework/core/usefulness-pilot.md); further feature expansion is paused while that evidence is gathered. The optional shared-investigation profile below is a scoped addition; its team usefulness remains unverified.
+The current development path is [founder-led evaluation](framework/core/founder-evaluation.md) on authorized product tasks. The optional [decision record](framework/core/decision-record.md) is a bounded source-preview experiment for evidence and decision continuity. Local software checks verify narrower implementation properties. Usefulness to other PMs and commercial demand remain unvalidated; the independent [three-PM protocol](framework/core/usefulness-pilot.md) is deferred. The optional shared-investigation profile remains unvalidated for team usefulness.
 
 ## Repository responsibilities
 

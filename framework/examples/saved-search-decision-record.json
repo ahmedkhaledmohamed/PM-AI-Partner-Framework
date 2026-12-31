@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "id": "saved-search-discovery",
+  "task": "workspace-task.md",
+  "question": "What is supported, what should be investigated and what evidence is missing for saved searches?",
+  "asOf": "2026-12-30",
+  "sources": [
+    {
+      "id": "request",
+      "role": "request",
+      "locator": "workspace-task.md#source-roles",
+      "scope": "Fictional request",
+      "statement": "A team wants to reuse a search and share it.",
+      "observedOn": "2026-12-30",
+      "revision": null
+    },
+    {
+      "id": "code",
+      "role": "implementation",
+      "locator": "workspace-task.md#independently-reviewable-jobs",
+      "scope": "Declared fictional code inspection only",
+      "statement": "Personal saved queries exist; no team-sharing path was found in scope.",
+      "observedOn": "2026-12-30",
+      "revision": null
+    },
+    {
+      "id": "privacy",
+      "role": "constraint",
+      "locator": "workspace-task.md#source-roles",
+      "scope": "Approved fictional product contract",
+      "statement": "Private query content must not be exposed to other members.",
+      "observedOn": "2026-12-30",
+      "revision": null
+    },
+    {
+      "id": "events",
+      "role": "measurement",
+      "locator": "workspace-task.md#source-roles",
+      "scope": "Incomplete fictional event coverage",
+      "statement": "Available events cannot answer repeated-use behavior reliably.",
+      "observedOn": "2026-12-30",
+      "revision": null
+    },
+    {
+      "id": "plan",
+      "role": "scope",
+      "locator": "workspace-task.md#handoff",
+      "scope": "Fictional planning decision",
+      "statement": "Investigate sharing; no build commitment.",
+      "observedOn": "2026-12-30",
+      "revision": null
+    },
+    {
+      "id": "correction",
+      "role": "correction",
+      "locator": "workspace-task.md#session-correction-and-continuation",
+      "scope": "Fictional owner correction",
+      "statement": "Personal reuse does not fulfill sharing between members.",
+      "observedOn": "2026-12-30",
+      "revision": null
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "personal",
+      "label": "Reuse a personal search",
+      "originRefs": [
+        "request"
+      ],
+      "constraintRefs": [],
+      "behavior": {
+        "state": "present_in_scope",
+        "note": "Inspected code only.",
+        "refs": [
+          "code"
+        ]
+      },
+      "rollout": {
+        "state": "unknown",
+        "note": "Deployed availability not verified.",
+        "refs": []
+      },
+      "measurement": {
+        "state": "unknown",
+        "note": "Repeat use not established.",
+        "refs": []
+      },
+      "decision": {
+        "state": "unknown",
+        "note": "No new change proposed.",
+        "refs": []
+      },
+      "next": "Verify deployed availability."
+    },
+    {
+      "id": "sharing",
+      "label": "Share a useful search",
+      "originRefs": [
+        "request"
+      ],
+      "constraintRefs": [
+        "privacy"
+      ],
+      "behavior": {
+        "state": "not_found_in_scope",
+        "note": "Do not infer absence in the entire product.",
+        "refs": [
+          "code"
+        ]
+      },
+      "rollout": {
+        "state": "unknown",
+        "note": "Deployed availability not verified.",
+        "refs": []
+      },
+      "measurement": {
+        "state": "unknown",
+        "note": "Sharing usage not established.",
+        "refs": []
+      },
+      "decision": {
+        "state": "discovery_accepted",
+        "note": "Discovery only; no build or rollout commitment.",
+        "refs": [
+          "plan"
+        ],
+        "approval": {
+          "approver": "Fictional product owner",
+          "statement": "Investigate sharing; no build commitment.",
+          "sourceRef": "plan",
+          "stage": "discovery_accepted"
+        }
+      },
+      "next": "Review proposed behavior and privacy design."
+    },
+    {
+      "id": "measurement",
+      "label": "Understand reuse",
+      "originRefs": [
+        "request"
+      ],
+      "constraintRefs": [],
+      "behavior": {
+        "state": "unknown",
+        "note": "This outcome concerns event coverage, not application support.",
+        "refs": []
+      },
+      "rollout": {
+        "state": "unknown",
+        "note": "Deployed availability not verified.",
+        "refs": []
+      },
+      "measurement": {
+        "state": "coverage_incomplete",
+        "note": "No reliable conclusion about repeated use.",
+        "refs": [
+          "events"
+        ]
+      },
+      "decision": {
+        "state": "unknown",
+        "note": "No event implementation commitment recorded.",
+        "refs": []
+      },
+      "next": "Define and verify reopen and sharing events."
+    }
+  ],
+  "conflicts": [
+    {
+      "refs": [
+        "code",
+        "request",
+        "correction"
+      ],
+      "state": "resolved_for_scope",
+      "note": "Personal saved-query support is not team sharing.",
+      "remaining": "Privacy design, rollout and event coverage are unresolved."
+    }
+  ]
+}
