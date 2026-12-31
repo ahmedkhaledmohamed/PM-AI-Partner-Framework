@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Decision review · PM AI Partner</title>
+<style>
+:root{color-scheme:light;--ink:#172333;--muted:#536473;--line:#dce3e5;--paper:#f4f6f5;--white:#fff;--accent:#21584b;--accent-bg:#e3f0eb;--warn:#805719;--warn-bg:#fbf0db;--nav:#182c2b;--nav-ink:#e8f2ee}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}button,a{touch-action:manipulation}a{color:var(--accent)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c78b34;outline-offset:4px}
+button{cursor:pointer}h1,h2,h3,p{margin:0}h2{font-size:1.22rem;line-height:1.3;letter-spacing:-.02em}h3{font-size:1rem;line-height:1.4}
+.top{background:var(--nav);color:var(--nav-ink);padding:20px 0}.top-inner,.wrap{max-width:1380px;margin:0 auto;padding:0 36px}.top-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font-size:16px;font-weight:700;letter-spacing:-.03em}.top a{color:#d9e6df;font-size:13px}.label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.intro{padding:32px 0 24px;display:flex;justify-content:space-between;align-items:flex-start;gap:24px}.intro h1{font-size:clamp(26px,3vw,38px);line-height:1.14;letter-spacing:-.045em;margin:7px 0 10px;max-width:45ch}.intro p{max-width:75ch;color:var(--muted);font-size:14px}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;min-width:205px}.btn{border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);padding:10px 14px;font-size:13px;font-weight:650;text-decoration:none;white-space:nowrap;display:inline-block}.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.btn:hover{filter:brightness(.96)}.btn:disabled{opacity:.55;cursor:default}
+.notice{display:flex;align-items:flex-start;gap:12px;background:#edf2ee;border:1px solid #d8e5dd;border-radius:9px;padding:13px 16px;margin-bottom:20px;color:#365548;font-size:13px}.notice strong{white-space:nowrap}.error{background:#fff0ef;border:1px solid #eabbb7;color:#7d2825;padding:12px 16px;border-radius:8px;margin:0 0 20px}.error ul{margin:4px 0}
+.summary{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 20px}.stat{min-width:124px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 16px;flex:1}.stat span{display:block;font-size:12px;color:var(--muted)}.stat b{font-size:25px;line-height:1.3;letter-spacing:-.04em;font-weight:650}.stat small{display:block;color:var(--muted);font-size:12px}
+.workspace{display:grid;grid-template-columns:minmax(225px,280px) minmax(0,1fr);gap:18px;align-items:start;padding-bottom:24px}.side,.panel{background:#fff;border:1px solid var(--line);border-radius:12px;min-width:0}.side{padding:16px}.side h2{font-size:15px;margin-bottom:12px}.outcome-list{display:grid;gap:7px}.outcome{border:1px solid transparent;background:#f5f7f6;border-radius:8px;text-align:left;padding:12px;width:100%;color:var(--ink);font-size:14px}.outcome:hover{background:#eaf0ed}.outcome[aria-pressed=true]{border-color:#89b1a5;background:var(--accent-bg)}.outcome .outcome-title{font-weight:650;display:block;overflow-wrap:anywhere}.outcome small{color:var(--muted);display:block;font-size:11px;margin-top:4px}
+.record-meta{border-top:1px solid var(--line);margin-top:18px;padding-top:15px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.record-meta dt{font-weight:700;color:var(--ink);margin-top:10px}.record-meta dd{margin:2px 0 0}.main{display:grid;gap:16px;min-width:0}.panel{padding:22px}.panel-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:18px}.panel-head h2{overflow-wrap:anywhere}.sub{font-size:13px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.facet{padding:15px;border:1px solid var(--line);border-radius:9px;min-width:0;overflow-wrap:anywhere}.facet p{margin:10px 0 0;font-size:14px}.facet-head{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.pill{display:inline-block;padding:3px 8px;border-radius:5px;background:var(--accent-bg);color:#225444;font-size:12px;font-weight:650;max-width:100%;overflow-wrap:anywhere}.pill.unknown{color:#536473;background:#ecf0f2}.pill.caution{color:var(--warn);background:var(--warn-bg)}.refs{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}.ref{border:1px solid var(--line);background:#fff;color:#275448;border-radius:5px;padding:4px 7px;font-size:12px;text-decoration:none;overflow-wrap:anywhere;max-width:100%}.ref:hover{background:#eef5f1}.empty{color:var(--muted);font-size:13px}.next{margin-top:16px;background:#e9f2ed;border-left:4px solid #508b78;padding:14px 16px;border-radius:0 8px 8px 0;overflow-wrap:anywhere}.next p{margin-top:5px;font-size:15px}.next small{color:#46675d;font-size:12px}.context{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.context .label{font-size:11px}.approval{border-top:1px solid var(--line);padding-top:9px;margin-top:11px;font-size:12px;color:var(--muted)}.approval p{font-size:13px;margin:4px 0}
+.source-list{display:grid;gap:9px}.source{border:1px solid var(--line);border-radius:8px;scroll-margin-top:16px;min-width:0;overflow-wrap:anywhere}.source summary{cursor:pointer;padding:12px 14px;font-weight:650}.source summary::marker{color:#668379}.source .body{padding:0 14px 14px}.source .body p{font-size:14px;margin-top:6px}.source .role{color:var(--muted);font-size:12px;font-weight:500;margin-left:8px}.source dl{font-size:12px;color:var(--muted);margin-bottom:0}.source dt{font-weight:650;color:var(--ink);margin-top:6px}.source dd{margin:0;white-space:pre-wrap}.source:target{outline:3px solid #8eb5a1}.conflict{border-top:1px solid var(--line);padding-top:14px;margin-top:12px;overflow-wrap:anywhere}.conflict p{margin:8px 0 0;font-size:14px}.bottom{font-size:12px;color:var(--muted);padding-bottom:30px}.bottom p{margin:4px 0}.hidden,[hidden]{display:none!important}.file-input{max-width:100%;font-size:13px;margin-top:8px}.file-input::file-selector-button{margin-right:8px;padding:8px 10px;background:#fff;border:1px solid var(--line);border-radius:7px;font:inherit;font-weight:600;cursor:pointer}
+@media(max-width:800px){.wrap,.top-inner{padding:0 18px}.intro{flex-direction:column;gap:16px}.actions{justify-content:flex-start}.workspace{grid-template-columns:1fr}.outcome-list{grid-template-columns:repeat(2,minmax(0,1fr))}.record-meta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 10px}.record-meta dt{margin:0}.record-meta dd{margin:0}.panel{padding:17px}.notice{flex-direction:column;gap:4px}.summary{gap:8px}.stat{min-width:115px}}
+@media(max-width:440px){.wrap,.top-inner{padding:0 12px}.grid,.context,.outcome-list{grid-template-columns:1fr}.stat{min-width:calc(50% - 8px)}.panel-head{flex-direction:column}.intro{padding-top:22px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><div class="brand">PM AI Partner <span style="font-weight:400;color:#a5c2b6">/ Decision review</span></div><a id="home" href="index.html">Framework overview</a></div></header>
+<main class="wrap">
+<div class="intro"><div><p class="label" id="mode">Fictional worked example</p><h1 id="question">Decision review</h1><p>Review what is known, what remains uncertain and the next proposed action, with links to the evidence recorded for each outcome.</p></div><div class="actions"><a id="download" class="btn primary" href="decision-review.html" download="pm-decision-review.html">Download offline reviewer</a><button type="button" class="btn" id="reset">Load example</button></div></div>
+<div class="notice"><strong id="privacy-title">Public demo only</strong><div id="privacy-note">Download this self-contained page and open it locally to review a private JSON record. No account needed.</div><label id="import-label" hidden><span class="label">Open a local decision record</span><input id="file" class="file-input" type="file" accept=".json,application/json"></label></div>
+<div class="error" id="error" role="alert" hidden></div>
+<div id="review">
+<div class="summary" id="stats" aria-label="Record summary"></div>
+<div class="workspace"><aside class="side"><h2>Outcomes</h2><div class="outcome-list" id="outcomes"></div><dl class="record-meta" id="meta"></dl></aside><div class="main"><section class="panel" id="detail" aria-labelledby="outcome-title"></section><section class="panel" aria-labelledby="evidence-title"><div class="panel-head"><div><h2 id="evidence-title">Evidence for this outcome</h2><p class="sub">Open a source to inspect its recorded statement, scope, date and revision.</p></div><button class="btn" id="all-sources" type="button" aria-pressed="false">Show all sources</button></div><div class="source-list" id="sources"></div></section><section class="panel" id="conflicts" aria-labelledby="conflict-title"></section></div></div>
+</div>
+<footer class="bottom"><p>Structural review only. Source statements, freshness, completeness and approval must be independently verified. Next actions are proposals, not permission to act.</p><p id="status" role="status" aria-live="polite">Loading example…</p></footer>
+<noscript><p>This offline reviewer needs JavaScript to show the embedded example and read locally selected JSON files.</p></noscript>
+</main>
+<script>
+const validate = (() => { const module = {exports:{}};
+"use strict";
+
+// Shared pure structural validator for the CLI and offline decision reviewer.
+const roles = new Set(["request", "scope", "implementation", "rollout", "measurement", "constraint", "tracker", "correction"]);
+const facets = {
+  behavior: { states: ["unknown", "present_in_scope", "not_found_in_scope"], roles: ["implementation"] },
+  rollout: { states: ["unknown", "enabled_in_scope", "disabled_in_scope"], roles: ["rollout"] },
+  measurement: { states: ["unknown", "coverage_incomplete", "observed_in_scope"], roles: ["measurement"] },
+  decision: { states: ["unknown", "not_selected", "discovery_accepted", "build_accepted"], roles: ["scope"] },
+};
+
+const object = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+const nonempty = (v) => typeof v === "string" && v.trim().length > 0;
+const id = (v) => nonempty(v) && /^[a-z0-9][a-z0-9._-]*$/.test(v);
+const date = (v) => {
+  if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const time = Date.parse(v + "T00:00:00Z");
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === v;
+};
+
+function validate(record) {
+  const errors = [];
+  const check = (ok, message) => { if (!ok) errors.push(message); };
+  if (!object(record)) return ["record must be an object"];
+  check(record.version === 1, "version must be 1");
+  check(id(record.id), "record.id must be a stable ID");
+  check(nonempty(record.task), "task must point to the maintained task document");
+  check(nonempty(record.question), "question is required");
+  check(date(record.asOf), "asOf must be a valid YYYY-MM-DD date");
+
+  const sources = new Map();
+  const covered = new Set();
+  check(Array.isArray(record.sources) && record.sources.length > 0, "sources must be a nonempty array");
+  (Array.isArray(record.sources) ? record.sources : []).forEach((s, i) => {
+    const p = `sources[${i}]`;
+    if (!object(s)) { errors.push(p + " must be an object"); return; }
+    check(id(s.id) && !sources.has(s.id), p + ".id must be unique and valid");
+    if (id(s.id) && !sources.has(s.id)) sources.set(s.id, s);
+    check(roles.has(s.role), p + ".role is invalid");
+    for (const f of ["locator", "scope", "statement"]) check(nonempty(s[f]), p + "." + f + " is required");
+    check(date(s.observedOn), p + ".observedOn must be a valid date");
+    check(s.revision === null || nonempty(s.revision), p + ".revision must be a string or explicit null");
+    if (date(s.observedOn) && date(record.asOf)) check(s.observedOn <= record.asOf, p + ".observedOn is after asOf");
+  });
+
+  function refs(value, p, allowed, required = false, mark = false) {
+    if (!Array.isArray(value)) { errors.push(p + " must be an array"); return []; }
+    check(!required || value.length > 0, p + " needs evidence");
+    const seen = new Set();
+    const found = [];
+    value.forEach((key, i) => {
+      const loc = `${p}[${i}]`;
+      if (!id(key) || !sources.has(key)) { errors.push(loc + " is a dangling or invalid source ID"); return; }
+      check(!seen.has(key), loc + " is a duplicate source reference");
+      seen.add(key);
+      const source = sources.get(key);
+      if (!allowed || allowed.includes(source.role)) {
+        found.push(source);
+        if (mark) covered.add(key);
+      } else errors.push(loc + " has an incompatible source role");
+    });
+    return found;
+  }
+
+  const outcomes = new Set();
+  check(Array.isArray(record.outcomes) && record.outcomes.length > 0, "outcomes must be a nonempty array");
+  (Array.isArray(record.outcomes) ? record.outcomes : []).forEach((outcome, i) => {
+    const p = `outcomes[${i}]`;
+    if (!object(outcome)) { errors.push(p + " must be an object"); return; }
+    check(id(outcome.id) && !outcomes.has(outcome.id), p + ".id must be unique and valid");
+    if (id(outcome.id)) outcomes.add(outcome.id);
+    check(nonempty(outcome.label), p + ".label is required");
+    check(nonempty(outcome.next), p + ".next is required (not execution authority)");
+    refs(outcome.originRefs, p + ".originRefs", ["request", "scope", "correction"], true, true);
+    refs(outcome.constraintRefs, p + ".constraintRefs", ["constraint"], false, true);
+    for (const [name, rule] of Object.entries(facets)) {
+      const facet = outcome[name];
+      const fp = p + "." + name;
+      if (!object(facet)) { errors.push(fp + " must be an object"); continue; }
+      check(rule.states.includes(facet.state), fp + ".state is invalid");
+      check(nonempty(facet.note), fp + ".note is required (include limitations)");
+      const known = facet.state !== "unknown";
+      const linked = refs(facet.refs, fp + ".refs", rule.roles, known, name === "measurement");
+      if (name === "decision" && ["discovery_accepted", "build_accepted"].includes(facet.state)) {
+        const a = facet.approval;
+        const valid = object(a) && nonempty(a.approver) && nonempty(a.statement)
+          && a.stage === facet.state && linked.some((s) => s.id === a.sourceRef);
+        check(valid, fp + " requires an explicit approval record for this stage linked to scope authority");
+      }
+    }
+  });
+
+  // Every declared request, constraint and measurement source needs at least one typed disposition.
+  // This does not establish that all relevant sources or outcomes have been discovered.
+  for (const [key, s] of sources) {
+    if (["request", "constraint", "measurement"].includes(s.role)) {
+      check(covered.has(key), "declared request, constraint or measurement source has no outcome linkage");
+    }
+  }
+
+  check(Array.isArray(record.conflicts), "conflicts must be an array (empty if none recorded)");
+  (Array.isArray(record.conflicts) ? record.conflicts : []).forEach((conflict, i) => {
+    const p = `conflicts[${i}]`;
+    if (!object(conflict)) { errors.push(p + " must be an object"); return; }
+    const linked = refs(conflict.refs, p + ".refs", null, true);
+    check(new Set(linked.map((s) => s.id)).size >= 2, p + " needs two distinct sources");
+    check(["open", "resolved_for_scope"].includes(conflict.state), p + ".state is invalid");
+    check(nonempty(conflict.note), p + ".note is required (explain resolution or open question)");
+    check(nonempty(conflict.remaining), p + ".remaining is required (state uncertainty or none)");
+  });
+  return errors;
+}
+
+module.exports = { validate };
+
+return module.exports.validate; })();
+const EXAMPLE = {"version":1,"id":"saved-search-discovery","task":"workspace-task.md","question":"What is supported, what should be investigated and what evidence is missing for saved searches?","asOf":"2026-12-30","sources":[{"id":"request","role":"request","locator":"workspace-task.md#source-roles","scope":"Fictional request","statement":"A team wants to reuse a search and share it.","observedOn":"2026-12-30","revision":null},{"id":"code","role":"implementation","locator":"workspace-task.md#independently-reviewable-jobs","scope":"Declared fictional code inspection only","statement":"Personal saved queries exist; no team-sharing path was found in scope.","observedOn":"2026-12-30","revision":null},{"id":"privacy","role":"constraint","locator":"workspace-task.md#source-roles","scope":"Approved fictional product contract","statement":"Private query content must not be exposed to other members.","observedOn":"2026-12-30","revision":null},{"id":"events","role":"measurement","locator":"workspace-task.md#source-roles","scope":"Incomplete fictional event coverage","statement":"Available events cannot answer repeated-use behavior reliably.","observedOn":"2026-12-30","revision":null},{"id":"plan","role":"scope","locator":"workspace-task.md#handoff","scope":"Fictional planning decision","statement":"Investigate sharing; no build commitment.","observedOn":"2026-12-30","revision":null},{"id":"correction","role":"correction","locator":"workspace-task.md#session-correction-and-continuation","scope":"Fictional owner correction","statement":"Personal reuse does not fulfill sharing between members.","observedOn":"2026-12-30","revision":null}],"outcomes":[{"id":"personal","label":"Reuse a personal search","originRefs":["request"],"constraintRefs":[],"behavior":{"state":"present_in_scope","note":"Inspected code only.","refs":["code"]},"rollout":{"state":"unknown","note":"Deployed availability not verified.","refs":[]},"measurement":{"state":"unknown","note":"Repeat use not established.","refs":[]},"decision":{"state":"unknown","note":"No new change proposed.","refs":[]},"next":"Verify deployed availability."},{"id":"sharing","label":"Share a useful search","originRefs":["request"],"constraintRefs":["privacy"],"behavior":{"state":"not_found_in_scope","note":"Do not infer absence in the entire product.","refs":["code"]},"rollout":{"state":"unknown","note":"Deployed availability not verified.","refs":[]},"measurement":{"state":"unknown","note":"Sharing usage not established.","refs":[]},"decision":{"state":"discovery_accepted","note":"Discovery only; no build or rollout commitment.","refs":["plan"],"approval":{"approver":"Fictional product owner","statement":"Investigate sharing; no build commitment.","sourceRef":"plan","stage":"discovery_accepted"}},"next":"Review proposed behavior and privacy design."},{"id":"measurement","label":"Understand reuse","originRefs":["request"],"constraintRefs":[],"behavior":{"state":"unknown","note":"This outcome concerns event coverage, not application support.","refs":[]},"rollout":{"state":"unknown","note":"Deployed availability not verified.","refs":[]},"measurement":{"state":"coverage_incomplete","note":"No reliable conclusion about repeated use.","refs":["events"]},"decision":{"state":"unknown","note":"No event implementation commitment recorded.","refs":[]},"next":"Define and verify reopen and sharing events."}],"conflicts":[{"refs":["code","request","correction"],"state":"resolved_for_scope","note":"Personal saved-query support is not team sharing.","remaining":"Privacy design, rollout and event coverage are unresolved."}]};
+"use strict";
+
+const byId = id => document.getElementById(id);
+const make = (tag, text, className) => {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+};
+const MAX_BYTES = 1024 * 1024;
+const labels = {
+  unknown: "Unknown", present_in_scope: "Present in inspected scope", not_found_in_scope: "Not found in inspected scope",
+  enabled_in_scope: "Enabled in scope", disabled_in_scope: "Disabled in scope",
+  coverage_incomplete: "Coverage incomplete", observed_in_scope: "Observed in scope",
+  not_selected: "Not selected", discovery_accepted: "Discovery accepted (recorded)", build_accepted: "Build accepted (recorded)",
+  open: "Open", resolved_for_scope: "Resolved for scope"
+};
+const facets = ["behavior", "rollout", "measurement", "decision"];
+const titles = {behavior:"Implementation", rollout:"Rollout", measurement:"Measurement", decision:"Decision"};
+let current = null, selected = 0, all = false, generation = 0;
+const offline = location.protocol === "file:";
+
+function statePill(value) {
+  const style = value === "unknown" ? " unknown" :
+    ["not_found_in_scope","coverage_incomplete","open","disabled_in_scope"].includes(value) ? " caution" : "";
+  return make("span", labels[value] || value, "pill" + style);
+}
+function refLinks(ids) {
+  const refs = make("div", undefined, "refs");
+  if (!ids.length) refs.append(make("span", "No source linked", "empty"));
+  for (const id of ids) {
+    const a = make("a", id, "ref");
+    // IDs have passed the structural validator. Use generated numeric anchors, not arbitrary locators.
+    const index = current.sources.findIndex(s => s.id === id);
+    a.href = "#source-" + index;
+    a.addEventListener("click", e => {
+      e.preventDefault();
+      if (!byId("source-" + index)) { all = true; renderSources(); }
+      const target = byId("source-" + index);
+      if (target) { target.open = true; target.scrollIntoView({block:"center"}); target.querySelector("summary").focus({preventScroll:true}); }
+    });
+    refs.append(a);
+  }
+  return refs;
+}
+function relation(title, ids) {
+  const box = make("div");
+  box.append(make("p", title, "label"), refLinks(ids));
+  return box;
+}
+function stat(label, value, note) {
+  const el = make("div", undefined, "stat");
+  el.append(make("span", label), make("b", String(value)), make("small",note));
+  return el;
+}
+function renderRecord(record, sample) {
+  current = record; selected = 0; all = false;
+  byId("question").textContent = record.question;
+  byId("mode").textContent = sample ? "Fictional worked example" : "Local record · private";
+  byId("error").hidden = true; byId("review").hidden = false;
+  byId("stats").replaceChildren(
+    stat("Outcomes",record.outcomes.length,"distinct product outcomes"),
+    stat("Sources",record.sources.length,"recorded evidence"),
+    stat("Unknown facets",record.outcomes.reduce((sum,o)=>sum+facets.filter(key=>o[key].state==="unknown").length,0),"across all outcomes"),
+    stat("Open conflicts",record.conflicts.filter(c=>c.state==="open").length,"recorded; not inferred")
+  );
+  const meta = byId("meta");
+  meta.replaceChildren();
+  for (const [label,value] of [["Record",record.id],["As of",record.asOf],["Task locator",record.task]]) {
+    meta.append(make("dt",label),make("dd",value));
+  }
+  byId("status").textContent = sample ? "Fictional example loaded. No customer or product proof." : "Local record passed structural checks. No evidence or approval independently verified.";
+  renderOutcome();
+  renderConflicts();
+}
+function renderOutcome() {
+  if (!current) return;
+  const list = byId("outcomes"); list.replaceChildren();
+  current.outcomes.forEach((o,i) => {
+    const b = make("button",undefined,"outcome"); b.type="button";
+    b.setAttribute("aria-pressed",String(i===selected));
+    b.append(make("span",o.label,"outcome-title"),make("small",facets.filter(k=>o[k].state==="unknown").length+" of 4 facets unknown"));
+    b.addEventListener("click",()=>{selected=i;all=false;renderOutcome();byId("outcomes").children[i].focus();});
+    list.append(b);
+  });
+  const o = current.outcomes[selected], detail = byId("detail");
+  const head = make("div",undefined,"panel-head"), heading = make("div");
+  const title = make("h2",o.label); title.id="outcome-title";
+  heading.append(title,make("p","Outcome: "+o.id,"sub"));head.append(heading);
+  const context = make("div",undefined,"context");
+  context.append(relation("Origin",o.originRefs),relation("Constraints",o.constraintRefs));
+  const grid = make("div",undefined,"grid");
+  for (const key of facets) {
+    const f = o[key], card = make("section",undefined,"facet"), h=make("div",undefined,"facet-head");
+    h.append(make("h3",titles[key]),statePill(f.state));
+    card.append(h,make("p",f.note),refLinks(f.refs));
+    if (key === "decision" && ["discovery_accepted","build_accepted"].includes(f.state)) {
+      const ap = make("div",undefined,"approval");
+      ap.append(make("strong","Recorded approval claim"),make("p",f.approval.approver),make("p",f.approval.statement),refLinks([f.approval.sourceRef]));
+      card.append(ap);
+    }
+    grid.append(card);
+  }
+  const next = make("div",undefined,"next");
+  next.append(make("h3","Proposed next action"),make("p",o.next),make("small","Review and authorize separately before acting."));
+  detail.replaceChildren(head,context,grid,next);
+  renderSources();
+}
+function renderSources() {
+  const o=current.outcomes[selected], ids=new Set([...o.originRefs,...o.constraintRefs,...facets.flatMap(k=>o[k].refs)]);
+  const list=byId("sources"); list.replaceChildren();
+  byId("evidence-title").textContent=all?"All recorded sources":"Evidence for this outcome";
+  byId("all-sources").textContent=all?"Show linked sources":"Show all sources";
+  byId("all-sources").setAttribute("aria-pressed",String(all));
+  current.sources.forEach((s,i)=>{
+    if(!all&&!ids.has(s.id))return;
+    const d=make("details",undefined,"source");d.id="source-"+i;
+    const sum=make("summary",s.id);sum.append(make("span",s.role,"role"));
+    const body=make("div",undefined,"body");body.append(make("p",s.statement));
+    const dl=make("dl");
+    for(const [name,value] of [["Recorded scope",s.scope],["Observed on",s.observedOn],["Revision",s.revision??"Unknown"],["Locator (not opened)",s.locator]]) dl.append(make("dt",name),make("dd",value));
+    body.append(dl);d.append(sum,body);list.append(d);
+  });
+  if(!list.childElementCount)list.append(make("p","No recorded sources in this view.","empty"));
+}
+function renderConflicts() {
+  const box=byId("conflicts"), h=make("h2","Record-wide conflicts");h.id="conflict-title";
+  box.replaceChildren(h,make("p","These apply to the whole record, not just the selected outcome.","sub"));
+  if (!current.conflicts.length) box.append(make("p","No conflicts recorded; this does not establish agreement.","sub"));
+  for(const c of current.conflicts){
+    const el=make("div",undefined,"conflict");
+    el.append(statePill(c.state),make("p",c.note),make("p","Remaining: "+c.remaining),refLinks(c.refs));box.append(el);
+  }
+}
+function showError(message, errors=[]) {
+  current=null;byId("review").hidden=true;byId("question").textContent="Record could not be reviewed";
+  byId("mode").textContent="Local record · invalid";
+  const box=byId("error");box.hidden=false;box.replaceChildren(make("strong",message));
+  if(errors.length){const ul=make("ul");errors.slice(0,8).forEach(e=>ul.append(make("li",e)));box.append(ul);}
+  byId("status").textContent="No record displayed. Select another file or load the example.";
+}
+byId("all-sources").addEventListener("click",()=>{if(current){all=!all;renderSources();}});
+byId("reset").addEventListener("click",()=>{generation++;if(byId("file"))byId("file").value="";renderRecord(EXAMPLE,true);});
+if(offline){
+  byId("home").hidden=true;byId("download").hidden=true;
+  byId("privacy-title").textContent="Offline review";
+  byId("privacy-note").textContent="Read one decision-record JSON file locally (up to 1 MiB). Nothing is uploaded or stored by this page. Reload to clear your record.";
+  byId("import-label").hidden=false;
+  byId("file").addEventListener("change",async()=>{
+    const file=byId("file").files[0];
+    if(!file)return;
+    const seq=++generation;
+    if(file.size>MAX_BYTES){showError("File exceeds the 1 MiB reviewer limit.");return;}
+    current=null;byId("review").hidden=true;byId("error").hidden=true;byId("status").textContent="Checking local record…";
+    try{
+      const bytes=await file.arrayBuffer();if(seq!==generation)return;
+      if(bytes.byteLength>MAX_BYTES){showError("File exceeds the 1 MiB reviewer limit.");return;}
+      const raw=new TextDecoder("utf-8",{fatal:true}).decode(bytes);
+      const record=JSON.parse(raw);
+      if([record?.sources,record?.outcomes,record?.conflicts].some(x=>Array.isArray(x)&&x.length>500)){
+        showError("Reviewer limit: 500 items per source, outcome or conflict list.");return;
+      }
+      const errors=validate(record);
+      if(errors.length){showError("Decision record failed structural checks.",errors);return;}
+      renderRecord(record,false);
+    }catch{if(seq===generation)showError("Cannot parse a UTF-8 JSON decision record.");}
+  });
+}else{
+  // Hosted page has no private-file input or network calls.
+  byId("import-label").remove();
+}
+renderRecord(EXAMPLE,true);
+
+</script>
+</body>
+</html>

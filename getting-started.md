@@ -4,6 +4,8 @@ This guide creates the portable framework workspace. If you maintain an owner-sp
 
 Workspace model v2 is available in this source tree. The older published npm package does not yet contain this update; a package release is a separate step.
 
+Before setup, open the [fictional decision review](https://ahmedkhaledmohamed.github.io/PM-AI-Partner-Framework/decision-review.html) once the source site is deployed, or open `docs/decision-review.html` from a checkout. The local HTML can open a decision record without an account or connection. [Review guidance](framework/core/decision-review.md).
+
 ## 1. Preview a local project
 
 From the framework checkout:
