@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "provider": "the-hub",
+  "kind": "indexed-text",
+  "path": "fictional/planning.md",
+  "retrievedAt": "2026-12-31T12:00:00.000Z",
+  "indexedAt": "2026-12-30T12:00:00.000Z",
+  "modifiedAt": "2026-12-29T12:00:00.000Z",
+  "sourceRevision": null,
+  "contentSha256": "4a109373887941adfbe87e7f3486c1c7d2d6f8b1a525fc1d6cde1ecb4b3b6cd4",
+  "content": "Fictional indexed note: discovery only. No build commitment."
+}

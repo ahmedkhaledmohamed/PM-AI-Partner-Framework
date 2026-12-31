@@ -4,7 +4,7 @@ Use a feature branch and reviewed pull request. Follow the repository owner's ap
 
 ## Change the maintained source
 
-The current priority is [founder-led usefulness evaluation](framework/core/founder-evaluation.md). The owner has selected bounded optional decision-record and product-knowledge-view experiments; further focused changes require observed friction, a completion test and normal review. Avoid generic personas, additional installation infrastructure and mandatory integrations. The [independent usefulness pilot](framework/core/usefulness-pilot.md) is deferred, not passed; its external-usefulness threshold remains intact. Existing proposals remain separate review decisions; this policy neither merges nor withdraws them.
+The current priority is [founder-led usefulness evaluation](framework/core/founder-evaluation.md). The owner has selected bounded optional decision-record, product-knowledge-view and Hub evidence-handoff experiments; further focused changes require observed friction, a completion test and normal review. Avoid generic personas, additional installation infrastructure and mandatory integrations. The [independent usefulness pilot](framework/core/usefulness-pilot.md) is deferred, not passed; its external-usefulness threshold remains intact. Existing proposals remain separate review decisions; this policy neither merges nor withdraws them.
 
 | Change | Source | Verification |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ The current priority is [founder-led usefulness evaluation](framework/core/found
 | Website messaging | `site/index.html`; derive `docs/index.html` with `node plugin/bin/build-site.js` | Run the site check and inspect changed reader content |
 | Optional decision record | `framework/core/decision-record.md`, `plugin/bin/decision-record.js` and fictional example | Run offline record and CLI tests; preserve existing task authority |
 | Optional product knowledge view | `framework/core/product-knowledge.md`, `plugin/bin/product-knowledge.js`, fictional records and manifest | Run offline view tests; preserve record-level evidence and avoid inferring current truth |
+| Optional Hub evidence handoff | `framework/core/hub-evidence.md`, `plugin/bin/hub-evidence.js`, fictional snapshots | Check bounded input, exact excerpts, role selection and provenance; no live account configuration |
 | Workflow guide | `framework/core/workflows/` | State actual inputs, decision, output and stopping condition |
 
 The retired skill-template directories are navigation only. Do not manually maintain another copy there. See [skill distribution](framework/core/skill-distribution.md) for the explicit local export procedure.

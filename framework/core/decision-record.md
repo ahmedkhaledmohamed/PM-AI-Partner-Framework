@@ -21,7 +21,7 @@ For a real task with sufficient complexity, create a JSON record alongside the e
 | `outcomes[]` | Stable ID, label, origin references, applicable constraint references, four independent facets, proposed next action |
 | `conflicts[]` | At least two relevant source references, open or resolved-for-scope state, explanation and remaining uncertainty |
 
-Source roles: `request`, `scope`, `implementation`, `rollout`, `measurement`, `constraint`, `tracker`, `correction`. Dates use YYYY-MM-DD. Stable IDs use lowercase letters, digits, periods, underscores or hyphens, beginning with a letter or digit. Source locators are descriptive references; the checker does not resolve them. Record bounded inspection scope and observation date even if a revision is unavailable; do not invent one.
+Source roles: `request`, `scope`, `implementation`, `rollout`, `measurement`, `constraint`, `tracker`, `correction`. Dates use YYYY-MM-DD. Stable IDs use lowercase letters, digits, periods, underscores or hyphens, beginning with a letter or digit. Source locators are descriptive references; the checker does not resolve them. An optional [Hub evidence handoff](hub-evidence.md) can prepare a candidate from a selected indexed snapshot. Record bounded inspection scope and observation date even if a revision is unavailable; do not invent one.
 
 Each outcome has `behavior`, `rollout`, `measurement` and `decision` objects with `state`, `note`, and source-ID array `refs`. Only the indicated source role can support a known state. Unknowns require a note, not invented evidence. Separate `originRefs` (request, scope or correction) and `constraintRefs` (constraint) preserve why the outcome exists and what must hold.
 

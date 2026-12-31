@@ -1,0 +1,8 @@
+{
+  "id": "planning-note",
+  "role": "scope",
+  "scope": "Fictional selected planning note; inspection limited to indexed excerpt; owner authority still to be verified",
+  "expectedPath": "fictional/planning.md",
+  "expectedContentSha256": "4a109373887941adfbe87e7f3486c1c7d2d6f8b1a525fc1d6cde1ecb4b3b6cd4",
+  "excerpt": "discovery only. No build commitment."
+}
