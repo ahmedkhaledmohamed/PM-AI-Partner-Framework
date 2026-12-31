@@ -20,3 +20,28 @@ jobs:
       - run: node plugin/bin/build-workspace-bundle.js --check
       - run: node plugin/bin/build-site.js --check
       - run: python3 plugin/skills/evidence-backed-specs/scripts/validate_bundle.py plugin/skills/evidence-backed-specs/examples/bundle.json
+  decision-review-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24'
+      - name: Install isolated browser test tools
+        run: |
+          npm install --no-save --ignore-scripts --prefix "$RUNNER_TEMP/pm-browser" playwright@1.62.1
+          "$RUNNER_TEMP/pm-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify decision reviewer and capture screenshots
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/pm-browser/node_modules"
+          export PREVIEW_SCREENSHOT_DIR="$RUNNER_TEMP/decision-review-screens"
+          mkdir -p "$PREVIEW_SCREENSHOT_DIR"
+          node plugin/test/decision-review.browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: decision-review-screens
+          path: ${{ runner.temp }}/decision-review-screens
+          retention-days: 7
+          if-no-files-found: ignore
