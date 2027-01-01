@@ -14,7 +14,7 @@ The current priority is [founder-led usefulness evaluation](framework/core/found
 | Portable imported skill | Reviewed source collection, then explicit export | Read full skill/references; compare export hashes and outcomes |
 | Framework-owned specialist skill | `plugin/skills/` | Keep trigger precise, references useful and boundaries explicit; regenerate manifest |
 | Website and local decision review | `site/index.html`, `site/decision-review.html`, `site/decision-review.js`; derive published HTML with `node plugin/bin/build-site.js` | Run site checks and inspect desktop/mobile behavior, invalid input and offline privacy |
-| Optional decision record | `framework/core/decision-record.md`, `plugin/bin/decision-record.js` and fictional example | Run offline record and CLI tests; preserve existing task authority |
+| Optional decision record | `framework/core/decision-record.md`, `plugin/bin/decision-record.js` and fictional example | Run offline record and CLI tests; compare pinned Git entries in a temporary repo; preserve existing task authority |
 | Optional product knowledge view | `framework/core/product-knowledge.md`, `plugin/bin/product-knowledge.js`, fictional records and manifest | Run offline view tests; preserve record-level evidence and avoid inferring current truth |
 | Optional Hub evidence handoff | `framework/core/hub-evidence.md`, `plugin/bin/hub-evidence.js`, fictional snapshots | Check bounded input, exact excerpts, role selection and provenance; no live account configuration |
 | Optional Khalil review handoff | `framework/core/khalil-review-handoff.md`, `plugin/bin/khalil-handoff.js` | Check exact record fingerprint, explicit outcome/path and proposal-only contract; no runtime configuration |
