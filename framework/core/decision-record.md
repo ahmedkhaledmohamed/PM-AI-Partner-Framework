@@ -38,6 +38,24 @@ An accepted discovery or build decision additionally requires an `approval` with
 
 Read the maintained task and its record together. Reinspect mutable sources before relying on their dated claims. Update authoritative artifacts first, then revise the projection, preserve stable IDs where the underlying outcomes still match and recheck. The task retains the handoff, verification, unresolved owner decisions and authorization boundaries. No record state, command success or derived view authorizes external writes, publication or commitment.
 
+### Optional Git source refresh
+
+For a record containing pinned GitHub file locators, compare the recorded tree entries against a specific commit in an existing authorized local Git checkout:
+
+```sh
+node plugin/bin/source-refresh.js record.json /path/to/local-checkout owner/repo TARGET_FULL_COMMIT_SHA
+```
+
+Requires a local Git supporting `--no-lazy-fetch`, already-available SHA-1 commits, and an explicit owner/repo-to-checkout mapping supplied by the caller. The command never fetches, follows remote locators, reads file contents, changes the working tree, or updates the record. It emits a JSON report to stdout for at most 100 sources in a valid record of at most 1 MiB. Only exact `https://github.com/owner/repo/blob/<40-lowercase-hex-SHA>/<literal-path>` locators with a matching source revision and conservative ASCII path segments (letters, digits, underscore, dot and hyphen; no traversal or line fragments) qualify.
+
+- `unchanged`: same committed regular-file blob and mode at both revisions. This does not establish that other relevant files are unchanged.
+- `changed`: different committed regular-file blob or mode.
+- `missing_at_target`: regular file in the recorded tree, exact path absent in target tree; no rename inference.
+- `type_changed`: target path is not a matching regular-file entry.
+- `unverified`: unsupported locator, other repository, missing recorded commit, missing original file or unavailable tree entry; manually review.
+
+A target commit that cannot be located fails the command. The target need not be newer or deployed; it is only the selected revision. A caller must check the actual repository identity, relevant additions outside previously recorded paths, changed claims, approval, and runtime evidence. The report is disposable; the original task and record remain authoritative. No network or connector is needed. This does not automate remote GitHub source discovery or replace The Hub.
+
 The checker catches selected structural mistakes, not source truth, freshness, confidentiality, full outcome coverage or semantic support. It intentionally cannot detect every incorrect claim with a valid link. Human review remains required. The independent [decision evidence benchmark](https://github.com/ahmedkhaledmohamed/ai-thinking-partner-evals-framework/tree/main/benchmarks/decision-evidence) provides an opt-in evaluation fixture; live independent judgment has not been established.
 
 For a product with multiple records, optionally link reviewed outcomes through the [product knowledge view](product-knowledge.md). The map owns navigation only; the task and original evidence remain authoritative.
